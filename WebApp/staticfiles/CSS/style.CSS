@@ -1,0 +1,475 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f7f7f7; /* Легкий фон */
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: #666;
+}
+
+a:hover {
+    color: #000;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #FFDDC1; /* Бежевый как на макете */
+    color: #333;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #EED2B3;
+}
+
+.btn-secondary {
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+.btn-secondary:hover {
+    background-color: #f0f0f0;
+}
+
+h1, h2, h3, h4 {
+    color: #333;
+}
+
+/* Header */
+.header {
+    background-color: #fff;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.burger-menu {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+}
+
+.logo {
+    font-family: 'Georgia', serif; /* Похожий шрифт */
+    font-size: 28px;
+    font-weight: bold;
+    color: #FF69B4; /* Розовый */
+}
+
+.header-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 30px;
+}
+
+.header-nav a {
+    font-weight: 500;
+    color: #555;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-bar {
+    display: flex;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.search-bar input {
+    border: none;
+    padding: 8px 15px;
+    outline: none;
+    width: 180px;
+}
+
+.search-bar button {
+    background-color: #f0f0f0;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    color: #666;
+}
+
+.icon-link {
+    font-size: 20px;
+    color: #555;
+}
+
+/* Hero Section */
+.hero-section {
+    background-color: #F8F8F8; /* Светло-серый фон */
+    padding: 80px 0;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-text p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-image-wrapper {
+    flex: 1;
+    position: relative;
+    text-align: center;
+}
+
+.hero-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px; /* Если у изображения есть фон */
+}
+
+.delivery-badge {
+    position: absolute;
+    bottom: 20px;
+    left: -30px; /* Или справа от картинки */
+    background-color: #D4EDDA; /* Светло-зеленый */
+    border-radius: 10px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    font-size: 14px;
+    color: #333;
+}
+
+.delivery-badge img {
+    width: 30px;
+    height: 30px;
+}
+
+/* Categories Section */
+.categories-section {
+    padding: 60px 0;
+}
+
+.categories-section h2, .products-section h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 40px;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.category-card {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease-in-out;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+.category-card img {
+    width: 100%;
+    height: 150px; /* Фиксированная высота для единообразия */
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+.category-card h3 {
+    margin: 15px 0 5px;
+    font-size: 18px;
+    color: #333;
+}
+
+/* Products Section */
+.products-section {
+    padding: 60px 0;
+    background-color: #f0f0f0;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    position: relative;
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.bestseller-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: #FF69B4; /* Розовый */
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.product-card img {
+    max-width: 100%;
+    height: 180px; /* Фиксированная высота */
+    object-fit: contain; /* Чтобы изображение помещалось целиком */
+    margin-bottom: 15px;
+}
+
+.product-title {
+    font-size: 18px;
+    margin-bottom: 10px;
+    min-height: 45px; /* Чтобы названия не "прыгали" */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-rating {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.product-rating .stars {
+    color: #FFDDC1; /* Золотистый цвет */
+}
+
+.product-prices {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.current-price {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+}
+
+.old-price {
+    font-size: 16px;
+    color: #999;
+    text-decoration: line-through;
+}
+
+.add-to-cart-btn {
+    background-color: #FFDDC1;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    color: #333;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #EED2B3;
+}
+
+/* Footer */
+.footer {
+    background-color: #333;
+    color: #ccc;
+    padding: 40px 0 20px;
+    font-size: 14px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #555;
+    margin-bottom: 20px;
+}
+
+.footer-links a {
+    color: #ccc;
+    margin-right: 20px;
+}
+
+.footer-social a {
+    color: #ccc;
+    font-size: 24px;
+    margin-left: 15px;
+}
+
+.footer-legal p {
+    margin: 5px 0;
+    line-height: 1.5;
+    color: #888;
+}
+
+/* Медиа-запросы для адаптивности */
+@media (max-width: 992px) {
+    .header-nav {
+        display: none; /* Можно сделать бургер-меню */
+    }
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .hero-image-wrapper {
+        order: -1; /* Изображение сверху */
+        margin-bottom: 30px;
+    }
+    .delivery-badge {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-right {
+        gap: 10px;
+    }
+    .search-bar {
+        display: none; /* Скрываем поиск на мобильных */
+    }
+    .header-left {
+        gap: 10px;
+    }
+    .logo {
+        font-size: 24px;
+    }
+    .hero-text h1 {
+        font-size: 36px;
+    }
+    .categories-grid, .products-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-links {
+        margin-bottom: 20px;
+    }
+    .footer-social {
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 28px;
+    }
+    .hero-text p {
+        font-size: 16px;
+    }
+    .hero-buttons {
+        flex-direction: column;
+    }
+    .btn {
+        width: 100%;
+    }
+    .categories-grid, .products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.user-avatar-mini {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    border: 2px solid #FF69B4;
+}
+.user-menu {
+    display: flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+}
+.badge {
+    background: #FF69B4;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 10px;
+    vertical-align: top;
+    margin-left: -10px;
+}

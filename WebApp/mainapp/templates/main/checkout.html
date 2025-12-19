@@ -1,0 +1,45 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 p-4">
+                <h3 class="mb-4 text-center">Данные для доставки 🚚</h3>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Улица, Название</label>
+                        <input type="text" name="address" class="form-control" placeholder="ул. Пушкина" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold">Дом</label>
+                            <input type="text" name="house" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold">Строение/Корпус</label>
+                            <input type="text" name="building" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold">Этаж</label>
+                            <input type="number" name="floor" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold">Квартира</label>
+                            <input type="text" name="apartment" class="form-control" required>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span>Сумма заказа:</span>
+                        <strong class="text-danger">{{ cart.get_total_price }} ₽</strong>
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100 btn-lg rounded-pill">Подтвердить заказ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Главная - Sweet darling{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>{{ hero_title|default:"Сладкая жизнь" }}</h1>
+                <p>{{ hero_description|default:"Лучшие десерты ручной работы с доставкой на дом" }}</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">Перейти в каталог</a>
+                    <a href="#" class="btn btn-secondary">Акции и скидки</a>
+
+                   
+
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="{% static 'images/hero-cake.png' %}" alt="Торт" class="hero-image">
+                <div class="delivery-badge">
+                    <img src="{% static 'images/delivery-icon.png' %}" alt="Быстрая доставка"> 
+                    <span>Быстрая доставка <br> за 3 часа</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Категории Сладостей</h2>
+            <div class="categories-grid">
+                {% for category in categories %}
+                <a href="#" class="category-card text-decoration-none">
+                    <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                    <h3>{{ category.name }}</h3>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Популярные товары</h2>
+            <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4"> <!-- Используем сетку Bootstrap -->
+                {% for product in popular_products %}
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 position-relative">
+                        {% if product.is_bestseller %}
+                        <span class="badge bg-danger position-absolute top-0 start-0 m-2">Хит продаж</span>
+                        {% endif %}
+
+                        <img src="{{ product.image.url }}" class="card-img p-3" alt="{{ product.name }}" style="object-fit: contain; height: 200px;">
+
+                        <div class="card-body text-center d-flex flex-column">
+                            <h5 class="card-title">{{ product.name }}</h5>
+
+                            <!-- Рейтинг -->
+                            <div class="product-rating mb-2 text-warning">
+                                <span class="stars small">
+                                    {% for i in "12345"|make_list %}
+                                        {% if product.rating >= forloop.counter %}
+                                            <i class="fas fa-star"></i>
+                                        {% else %}
+                                            <i class="far fa-star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </span>
+                                <span class="text-muted small">({{ product.reviews_count }})</span>
+                            </div>
+
+                            <!-- Цены -->
+                            <div class="mb-3">
+                                <span class="h5 text-danger fw-bold">{{ product.price|floatformat:0 }} ₽</span>
+                                {% if product.old_price %}
+                                <span class="text-decoration-line-through text-muted small ms-2">{{ product.old_price|floatformat:0 }} ₽</span>
+                                {% endif %}
+                            </div>
+
+                            <!-- Кнопки действий -->
+                            <div class="mt-auto d-grid gap-2">
+                                <!-- Кнопка КУПИТЬ -->
+                                <a href="{% url 'main:cart_add' product.id %}" class="btn btn-danger rounded-pill fw-bold">
+                                    Купить
+                                </a>
+
+                                <!-- Кнопка в избранное -->
+                                <a href="{% url 'main:favorite_toggle' product.id %}" class="btn btn-outline-secondary btn-sm border-0">
+                                    <i class="{% if product.id in fav_ids %}fas{% else %}far{% endif %} fa-heart text-danger"></i> 
+                                    В избранное
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
